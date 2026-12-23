@@ -1,10 +1,11 @@
-/* The board pages' colours: the dark colours of the interactive BOM */
+/* The look of the board pages (kicad-ci, actions/board-page) */
 :root {
   color-scheme: dark;
   --fg: #eee;
   --muted: #a3adb2;
   --bg: #252c30;
   --line: #3b4749;
+  --mat: #53636a; /* behind the renders, so a dark board stands out */
 }
 
 * {
@@ -12,9 +13,9 @@
 }
 
 body {
-  max-width: 960px;
+  max-width: 1160px;
   margin: 0 auto;
-  padding: 32px 16px;
+  padding: 24px 16px 48px;
   font-family: system-ui, sans-serif;
   font-size: 16px;
   line-height: 1.5;
@@ -24,7 +25,27 @@ body {
 
 h1 {
   margin: 0 0 4px;
-  font-size: 24px;
+  font-size: 32px;
+  line-height: 1.2;
+}
+
+h2 {
+  margin: 36px 0 14px;
+  font-size: 20px;
+}
+
+h3 {
+  display: inline-block;
+  margin: 8px 0 0;
+  font-size: 18px;
+}
+
+h3 a {
+  text-decoration: none;
+}
+
+h3 a:hover {
+  text-decoration: underline;
 }
 
 p {
@@ -36,70 +57,93 @@ a {
   color: inherit;
 }
 
-/* Links under the title, as on the board pages */
-ul {
+img {
+  display: block;
+  width: 100%;
+}
+
+/* Title left, logo right, the logo on top on narrow screens */
+header {
   display: flex;
-  flex-wrap: wrap;
-  gap: 24px;
-  margin: 24px 0 0;
-  padding: 0 0 16px;
-  list-style: none;
+  gap: 20px;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 20px;
   border-bottom: 1px solid var(--line);
 }
 
-/* Section headings: testing station, breakout boards */
-h2 {
-  margin: 32px 0 0;
-  font-size: 20px;
+header p + p {
+  margin-top: 8px;
 }
 
-/* The testing station: render left, text right, stacked on narrow screens */
-.board.wide {
+.logo {
+  flex: none;
+  width: 210px;
+}
+
+/* A picture that opens the page or repository it shows */
+.picture {
+  display: block;
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+.picture:hover {
+  outline: 2px solid var(--fg);
+  outline-offset: 2px;
+}
+
+.render {
+  background: var(--mat);
+}
+
+/* Fade the shadow of a 3D render, the image cuts it off */
+.render img {
+  aspect-ratio: 3 / 2;
+  padding: 4%;
+  object-fit: contain;
+  mask: linear-gradient(#000 86%, transparent 98%) content-box;
+}
+
+/* The main board: render left, text right */
+.main {
   display: grid;
   grid-template-columns: 3fr 2fr;
-  gap: 24px;
+  gap: 32px;
   align-items: center;
-  margin: 16px 0 0;
 }
 
-@media (max-width: 640px) {
-  .board.wide {
+.main .render img {
+  aspect-ratio: 7 / 5;
+  padding: 2%;
+}
+
+/* One tile per breakout board, four columns, one on narrow screens */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 28px 20px;
+}
+
+footer {
+  margin-top: 44px;
+  padding-top: 18px;
+  font-size: 14px;
+  border-top: 1px solid var(--line);
+}
+
+@media (max-width: 800px) {
+  header {
+    flex-direction: column-reverse;
+    align-items: flex-start;
+  }
+
+  .logo {
+    width: 170px;
+  }
+
+  .main {
     grid-template-columns: 1fr;
     gap: 0;
   }
-}
-
-/* One tile per board: two or three columns, one on narrow screens */
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 32px 24px;
-  margin: 16px 0 32px;
-}
-
-.board {
-  display: block;
-  text-decoration: none;
-}
-
-.board img {
-  display: block;
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  object-fit: contain;
-  transition: transform 0.2s;
-}
-
-.board:hover img,
-.board:focus-visible img {
-  transform: scale(1.03);
-}
-
-.board h3 {
-  margin: 8px 0 0;
-  font-size: 18px;
-}
-
-.board:hover h3 {
-  text-decoration: underline;
 }

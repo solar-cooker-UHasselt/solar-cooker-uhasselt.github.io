@@ -3,89 +3,143 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Solar cooker electronics</title>
+    <title>Solar cooker testing station</title>
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <h1>Solar cooker electronics</h1>
-    <p>
-      The boards of the UHasselt solar cooker testing station. Each board opens
-      its board page: 3D renders, schematic, board layers and the interactive
-      BOM.
-    </p>
-    <ul>
-      <li>
-        <a href="https://github.com/solar-cooker-UHasselt"
-          >All repositories on GitHub</a
-        >
-      </li>
-    </ul>
-
-    <h2>Testing station</h2>
-    <a
-      class="board wide"
-      href="https://solar-cooker-uhasselt.github.io/kicad-testing-station/"
-    >
-      <img
-        src="https://solar-cooker-uhasselt.github.io/kicad-testing-station/testing-station-render-top.png"
-        alt="Testing station board, 3D render of the top side"
-      />
+    <header>
       <div>
-        <h3>Testing station</h3>
+        <h1>Solar cooker testing station</h1>
+        <p>The boards that measure how well a solar cooker performs.</p>
+        <p>
+          <a href="https://github.com/solar-cooker-UHasselt" target="_blank"
+            >All repositories on GitHub</a
+          >
+        </p>
+      </div>
+      <a class="logo" href="https://www.uhasselt.be/sc4all" target="_blank">
+        <img src="images/uhasselt.png" alt="UHasselt" />
+      </a>
+    </header>
+
+    <h2>Main board</h2>
+    <article class="main">
+      <a
+        class="picture render"
+        href="https://solar-cooker-uhasselt.github.io/kicad-testing-station/"
+      >
+        <img
+          src="https://solar-cooker-uhasselt.github.io/kicad-testing-station/testing-station-render-top.png"
+          alt="Testing station board, 3D render of the top side"
+        />
+      </a>
+      <div>
+        <h3>
+          <a
+            href="https://solar-cooker-uhasselt.github.io/kicad-testing-station/"
+            >Testing station</a
+          >
+        </h3>
         <p>
           Arduino UNO R4 WiFi shield with the circuits of the breakouts below:
           three PT100 probes, weather, solar irradiance, clock and SD card
         </p>
       </div>
-    </a>
+    </article>
 
     <h2>Breakout boards</h2>
-    <!-- One <a class="board"> per board, added once the board is on GitHub Pages -->
+    <!-- One <article> per board, added once the board is on GitHub Pages -->
     <div class="grid">
-      <a
-        class="board"
-        href="https://solar-cooker-uhasselt.github.io/kicad-adafruit-ds3231/"
-      >
-        <img
-          src="https://solar-cooker-uhasselt.github.io/kicad-adafruit-ds3231/DS3231-render-top.png"
-          alt="DS3231 breakout, 3D render of the top side"
-        />
-        <h3>DS3231</h3>
-        <p>Precision real-time clock, stamps every measurement</p>
-      </a>
-      <a
-        class="board"
-        href="https://solar-cooker-uhasselt.github.io/kicad-adafruit-bme680/"
-      >
-        <img
-          src="https://solar-cooker-uhasselt.github.io/kicad-adafruit-bme680/BME680-render-top.png"
-          alt="BME680 breakout, 3D render of the top side"
-        />
-        <h3>BME680</h3>
-        <p>Temperature, humidity and air pressure sensor</p>
-      </a>
-      <a
-        class="board"
-        href="https://solar-cooker-uhasselt.github.io/kicad-adafruit-max31865/"
-      >
-        <img
-          src="https://solar-cooker-uhasselt.github.io/kicad-adafruit-max31865/MAX31865-render-top.png"
-          alt="MAX31865 breakout, 3D render of the top side"
-        />
-        <h3>MAX31865</h3>
-        <p>Amplifier for a PT100 temperature probe</p>
-      </a>
-      <a
-        class="board"
-        href="https://solar-cooker-uhasselt.github.io/kicad-adafruit-microsd/"
-      >
-        <img
-          src="https://solar-cooker-uhasselt.github.io/kicad-adafruit-microsd/microSD-render-top.png"
-          alt="microSD breakout, 3D render of the top side"
-        />
-        <h3>microSD</h3>
-        <p>Card slot, stores the measurements as CSV files</p>
-      </a>
+      <article>
+        <a
+          class="picture render"
+          href="https://solar-cooker-uhasselt.github.io/kicad-adafruit-ds3231/"
+        >
+          <img
+            src="https://solar-cooker-uhasselt.github.io/kicad-adafruit-ds3231/DS3231-render-top.png"
+            alt="DS3231 breakout, 3D render of the top side"
+          />
+        </a>
+        <div>
+          <h3>
+            <a
+              href="https://solar-cooker-uhasselt.github.io/kicad-adafruit-ds3231/"
+              >DS3231</a
+            >
+          </h3>
+          <p>Precision real-time clock, stamps every measurement</p>
+        </div>
+      </article>
+      <article>
+        <a
+          class="picture render"
+          href="https://solar-cooker-uhasselt.github.io/kicad-adafruit-bme680/"
+        >
+          <img
+            src="https://solar-cooker-uhasselt.github.io/kicad-adafruit-bme680/BME680-render-top.png"
+            alt="BME680 breakout, 3D render of the top side"
+          />
+        </a>
+        <div>
+          <h3>
+            <a
+              href="https://solar-cooker-uhasselt.github.io/kicad-adafruit-bme680/"
+              >BME680</a
+            >
+          </h3>
+          <p>Temperature, humidity and air pressure sensor</p>
+        </div>
+      </article>
+      <article>
+        <a
+          class="picture render"
+          href="https://solar-cooker-uhasselt.github.io/kicad-adafruit-max31865/"
+        >
+          <img
+            src="https://solar-cooker-uhasselt.github.io/kicad-adafruit-max31865/MAX31865-render-top.png"
+            alt="MAX31865 breakout, 3D render of the top side"
+          />
+        </a>
+        <div>
+          <h3>
+            <a
+              href="https://solar-cooker-uhasselt.github.io/kicad-adafruit-max31865/"
+              >MAX31865</a
+            >
+          </h3>
+          <p>Amplifier for a PT100 temperature probe</p>
+        </div>
+      </article>
+      <article>
+        <a
+          class="picture render"
+          href="https://solar-cooker-uhasselt.github.io/kicad-adafruit-microsd/"
+        >
+          <img
+            src="https://solar-cooker-uhasselt.github.io/kicad-adafruit-microsd/microSD-render-top.png"
+            alt="microSD breakout, 3D render of the top side"
+          />
+        </a>
+        <div>
+          <h3>
+            <a
+              href="https://solar-cooker-uhasselt.github.io/kicad-adafruit-microsd/"
+              >microSD</a
+            >
+          </h3>
+          <p>Card slot, stores the measurements as CSV files</p>
+        </div>
+      </article>
     </div>
+
+    <footer>
+      <p>
+        Part of
+        <a href="https://uhasselt.be/sc4all" target="_blank"
+          >Solar Cookers for All (SC4All)</a
+        >, a collaboration between Hasselt University and the University of
+        Lubumbashi, funded by VLIR-UOS.
+      </p>
+    </footer>
   </body>
 </html>
