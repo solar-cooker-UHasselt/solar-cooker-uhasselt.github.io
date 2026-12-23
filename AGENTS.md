@@ -57,8 +57,9 @@ Before finishing, re-read the diff and check it follows existing patterns, is mi
 
 - Formatted with Prettier 3, its defaults: `just fmt`.
 - A new board copies an existing `<article>` in the grid: the board page link, its
-  `<board>-render-top.png` with an `alt` text, the ERC/DRC badge, a one-line description
-  and the quick links. The testing station uses `<article class="main">`.
+  `<board>-render-top.png` with an `alt` text, the ERC/DRC badge and a one-line
+  description. The files are on the board page. The testing station uses
+  `<article class="main">`.
 - A link to a file or to GitHub opens in a new tab (`target="_blank"`), a board page does
   not. `just check` does not check the files in `images/`.
 
