@@ -81,7 +81,7 @@ header p + p {
   width: 210px;
 }
 
-/* A picture that opens the page or repository it shows */
+/* A picture you can click: a board page, or the photo at full size */
 .picture {
   display: block;
   overflow: hidden;
@@ -147,6 +147,20 @@ header p + p {
   color: var(--fg);
 }
 
+/* The previous version: photo left, text right */
+.previous {
+  display: grid;
+  grid-template-columns: 270px 1fr;
+  gap: 24px;
+  align-items: center;
+}
+
+.previous img {
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  object-position: bottom;
+}
+
 footer {
   margin-top: 44px;
   padding-top: 18px;
@@ -164,7 +178,8 @@ footer {
     width: 170px;
   }
 
-  .main {
+  .main,
+  .previous {
     grid-template-columns: 1fr;
     gap: 0;
   }
