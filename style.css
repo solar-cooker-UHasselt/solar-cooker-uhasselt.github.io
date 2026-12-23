@@ -125,6 +125,28 @@ header p + p {
   gap: 28px 20px;
 }
 
+/* The live ERC/DRC status, next to the name of the board */
+.badge {
+  display: inline-block;
+  margin-left: 10px;
+  vertical-align: -3px;
+}
+
+.badge img {
+  width: auto;
+  height: 20px;
+}
+
+/* Links to the files and the source, under the text */
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 14px;
+  margin-top: 6px;
+  font-size: 14px;
+  color: var(--fg);
+}
+
 footer {
   margin-top: 44px;
   padding-top: 18px;
