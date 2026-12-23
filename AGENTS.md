@@ -7,9 +7,9 @@ Make sure to also read [`README.md`](README.md) for the human-facing docs.
 
 ## Project overview
 
-The board overview of the UHasselt solar cooker project: one static HTML page with a
+The overview of the UHasselt solar cooker testing station: one static HTML page with a
 card per board, each linking that board's page (3D renders, schematic, interactive
-BOM). Plain HTML and CSS, no build step and no JavaScript, served by GitHub Pages from
+BOM), then the firmware and the previous version. Plain HTML and CSS, no build step and no JavaScript, served by GitHub Pages from
 `main` at <https://solar-cooker-uhasselt.github.io/>.
 
 The board pages themselves are not here: each board repo publishes its own, through
@@ -18,8 +18,9 @@ The board pages themselves are not here: each board repo publishes its own, thro
 ## Repository map
 
 ```
-index.html            # the page: one card per board
-style.css             # its styles, the dark colours of the interactive BOM
+index.html            # the page: one card per board, the firmware, the previous version
+style.css             # its styles, the look of the board pages
+images/               # the UHasselt logo and the photo of the previous version
 .nojekyll             # serve the files as they are, without Jekyll
 justfile              # format and link checks, open the page
 .github/CODEOWNERS    # who approves pull requests
@@ -30,7 +31,7 @@ justfile              # format and link checks, open the page
 
 | To change…                        | Edit                                            |
 | --------------------------------- | ----------------------------------------------- |
-| A board card (link, render, text) | `index.html`                                    |
+| A board card (links, badge, text) | `index.html`                                    |
 | Colours, layout, the card grid    | `style.css`                                     |
 | What a board page shows           | the `kicad-ci` repo, not here                   |
 | The org profile on GitHub         | `profile/README.md` in the org's `.github` repo |
@@ -55,9 +56,11 @@ Before finishing, re-read the diff and check it follows existing patterns, is mi
 ## Code style
 
 - Formatted with Prettier 3, its defaults: `just fmt`.
-- A new board copies an existing `<a class="board">` card: the board page link, its
-  `<board>-render-top.png`, an `alt` text and a one-line description. The testing
-  station uses `board wide`.
+- A new board copies an existing `<article>` in the grid: the board page link, its
+  `<board>-render-top.png` with an `alt` text, the ERC/DRC badge, a one-line description
+  and the quick links. The testing station uses `<article class="main">`.
+- A link to a file or to GitHub opens in a new tab (`target="_blank"`), a board page does
+  not. `just check` does not check the files in `images/`.
 
 ## Security
 
